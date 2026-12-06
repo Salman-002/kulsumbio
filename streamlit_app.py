@@ -9,14 +9,14 @@ st.markdown(
     """
     <style>
       header, footer, #MainMenu, [data-testid="stToolbar"], [data-testid="stDecoration"] { display: none !important; }
-      html, body, .stApp, [data-testid="stAppViewContainer"], .stMain { background: #073B2E; overflow: hidden !important; }
+      html, body, .stApp, [data-testid="stAppViewContainer"], .stMain { background: #073B2E; }
       .block-container, .stMainBlockContainer { padding: 0 !important; max-width: 100% !important; }
       [data-testid="stVerticalBlock"] { gap: 0 !important; }
-      iframe { border: 0; display: block; width: 100vw; height: 100vh !important; height: 100dvh !important; }
+      /* Pin the app to the visible viewport; the app scrolls inside it (works with mobile browser toolbars via dvh). */
+      iframe { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; border: 0; display: block; }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
-# Pre-built copy of the exact React site (see scripts/bundle-streamlit.mjs in the source project).
-components.html((Path(__file__).parent / "app_bundle.html").read_text(encoding="utf-8"), height=900, scrolling=False)
+components.html((Path(__file__).parent / "app_bundle.html").read_text(encoding="utf-8"), height=900, scrolling=True)
